@@ -1,3 +1,11 @@
+# v0.7.0 (2026-12-02)
+## What's Changed
+
+### ✨ Features
+* move context findings to their own column, source language first ([07fedb3](https://github.com/drackp2m/transloco-ulid-cli/commit/07fedb3bdb61a6368d00ec088ad7013d1e09fc3e)) by Marc Jovaní González
+
+**Full Changelog**: https://github.com/drackp2m/transloco-ulid-cli/compare/v0.6.2...v0.7.0
+
 # v0.6.2 (2026-11-25)
 ## What's Changed
 
