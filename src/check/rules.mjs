@@ -8,6 +8,7 @@ import { buildScopeParams, entryLineOf, fieldLineOf, paramsName } from '../catal
 import { problemsIn } from './icu.mjs';
 
 const PARAMS = 'params';
+const CONTEXT = 'context';
 const FILE_START = { line: 1, col: 1 };
 
 const finding = (type, scope, file, message, where = {}) => ({
@@ -489,7 +490,9 @@ function unknownNameFindings(scopeName, file, keyNames) {
 			.map(({ name, col }) => {
 				const message = `"${name}" matches no key of the "${scopeName}" scope`;
 
-				return finding('unknown-context-key', scopeName, file.file, message, { line, col });
+				const at = { line, col, column: CONTEXT };
+
+				return finding('unknown-context-key', scopeName, file.file, message, at);
 			}),
 	);
 }
@@ -501,7 +504,7 @@ function emptyFinding(scopeName, file, section, run) {
 	const list = null === run ? null : `"## ${namesIn(run).join(', ')}"`;
 	const message =
 		null === list ? heading : `${heading}: keys that share one go in a single heading, ${list}`;
-	const at = { line: section.line, col: 1 };
+	const at = { line: section.line, col: 1, column: CONTEXT };
 
 	return finding('empty-context-section', scopeName, file, message, at);
 }

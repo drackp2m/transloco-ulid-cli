@@ -650,9 +650,9 @@ with `--help`.
 transloco-ulid check [--fix] [--verbose]
 ```
 
-Prints one row per scope with the state of its keys, its parameters and each language, and lists
-the problems underneath. Only errors fail the command. Warnings and notes are counted, and listed
-with `--verbose`.
+Prints one row per scope with the state of its keys, its parameters, its context and each language
+(the source one first), and lists the problems underneath. Only errors fail the command. Warnings
+and notes are counted, and listed with `--verbose`.
 
 | Option             | What it does                                                             |
 | ------------------ | ------------------------------------------------------------------------ |

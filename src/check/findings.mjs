@@ -116,10 +116,17 @@ export const withRule = (item) => ({ ...item, ...ruleOf(item.type) });
 
 export const KEYS_COLUMN = 'keys';
 export const PARAMS_COLUMN = 'params';
+export const CONTEXT_COLUMN = 'context';
 
 export const columnOf = (item) => item.lang ?? item.column ?? KEYS_COLUMN;
 
-export const columnsOf = (langs) => [KEYS_COLUMN, PARAMS_COLUMN, ...langs];
+export const columnsOf = (langs, defaultLang) => [
+	KEYS_COLUMN,
+	PARAMS_COLUMN,
+	CONTEXT_COLUMN,
+	...langs.filter((lang) => lang === defaultLang),
+	...langs.filter((lang) => lang !== defaultLang),
+];
 
 // Infos never turn a cell yellow: they aren't problems, so a column with only
 // a note (e.g. a key referenced from a comment) still reads as OK.

@@ -22,8 +22,8 @@ function tableRow(scope, findings, columns) {
 	};
 }
 
-function printTable(scopes, findings, langs) {
-	const columns = columnsOf(langs);
+function printTable(scopes, findings, { langs, defaultLang }) {
+	const columns = columnsOf(langs, defaultLang);
 	const rows = scopes.map((scope) => tableRow(scope, findings, columns));
 	const nameWidth = Math.max(...rows.map((row) => row.name.length), NAME_COLUMN.length);
 
@@ -37,8 +37,8 @@ function printTable(scopes, findings, langs) {
 }
 
 // The listing follows the table: scope by scope, and inside each one the keys
-// column, then params, then every language in its column order. Anything the
-// table has no row or column for (the barrel, the glossary) trails behind.
+// column, then params, then context, then every language in its column order.
+// Anything the table has no row or column for (the barrel, the glossary) trails behind.
 function rankOf(item, { scopes, columns }) {
 	const scope = scopes.indexOf(item.scope);
 	const column = columns.indexOf(columnOf(item));
@@ -49,9 +49,9 @@ function rankOf(item, { scopes, columns }) {
 	};
 }
 
-function toProblems(findings, { scopes, langs }) {
+function toProblems(findings, { scopes, langs, defaultLang }) {
 	const order = [...new Set(findings.map(({ file }) => file))];
-	const ranking = { scopes: scopes.map(({ name }) => name), columns: columnsOf(langs) };
+	const ranking = { scopes: scopes.map(({ name }) => name), columns: columnsOf(langs, defaultLang) };
 
 	return findings
 		.map((item) => ({
@@ -118,10 +118,10 @@ function printInfos(infos) {
 	console.log(`\n  ${c.blue}ℹ${c.reset} ${plural(infos.length, 'note')}`);
 }
 
-export function printFindings(findings, { scopes, langs, fix, verbose }) {
-	printTable(scopes, findings, langs);
+export function printFindings(findings, { scopes, langs, defaultLang, fix, verbose }) {
+	printTable(scopes, findings, { langs, defaultLang });
 
-	const sorting = { scopes, langs };
+	const sorting = { scopes, langs, defaultLang };
 	const infos = toProblems(
 		findings.filter((item) => 'info' === severityOf(item.type)),
 		sorting,

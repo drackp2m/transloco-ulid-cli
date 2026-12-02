@@ -8,8 +8,8 @@ const ICONS = { ok: '✅', warning: '⚠️', error: '❌' };
 const keyCount = (scopes) =>
 	scopes.reduce((total, scope) => total + (scope.keys?.entries.length ?? 0), 0);
 
-function scopeTable(scopes, findings, langs) {
-	const columns = columnsOf(langs);
+function scopeTable(scopes, findings, { langs, defaultLang }) {
+	const columns = columnsOf(langs, defaultLang);
 	const rows = scopes.map((scope) => {
 		const cells = cellsOf(scope, findings, columns).map((status) => ICONS[status]);
 
@@ -65,7 +65,7 @@ function fixableLine(findings, fix) {
 	return ['', `_${plural(fixable, 'problem')} potentially fixable with the \`--fix\` option._`];
 }
 
-function i18nSummary({ scopes, findings, langs, fix }) {
+function i18nSummary({ scopes, findings, langs, defaultLang, fix }) {
 	const details = [
 		plural(scopes.length, 'scope'),
 		plural(langs.length, 'language'),
@@ -80,7 +80,7 @@ function i18nSummary({ scopes, findings, langs, fix }) {
 		'',
 		'### Scopes',
 		'',
-		...scopeTable(scopes, findings, langs),
+		...scopeTable(scopes, findings, { langs, defaultLang }),
 	];
 
 	if (0 !== problems.length) {
